@@ -63,7 +63,7 @@
 			?>
 					<span class="cat-links">
 						<?php
-							printf( __( '<span class="%1$s">Posted in</span> %2$s', 'uscs-site' ), 'entry-utility-prep entry-utility-prep-cat-links', $categories_list );
+							echo wp_kses_post( sprintf( __( '<span class="%1$s">Posted in</span> %2$s', 'uscs-site' ), 'entry-utility-prep entry-utility-prep-cat-links', $categories_list ) );
 							$show_sep = true;
 						?>
 					</span>
@@ -81,7 +81,7 @@
 				?>
 					<span class="tag-links">
 						<?php
-							printf( __( '<span class="%1$s">Tagged</span> %2$s', 'uscs-site' ), 'entry-utility-prep entry-utility-prep-tag-links', $tags_list );
+							echo wp_kses_post( sprintf( __( '<span class="%1$s">Tagged</span> %2$s', 'uscs-site' ), 'entry-utility-prep entry-utility-prep-tag-links', $tags_list ) );
 							$show_sep = true;
 						?>
 					</span>
@@ -98,10 +98,7 @@
 			?>
 			<span class="comments-link">
 				<?php
-					printf(
-						esc_html__( 'Leave a comment', 'uscs-site' ),
-						get_the_title()
-					);
+					esc_html_e( 'Leave a comment', 'uscs-site' );
 				?>
 			</span>
 		<?php

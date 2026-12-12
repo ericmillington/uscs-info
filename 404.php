@@ -1,26 +1,32 @@
 <?php
 /**
- * Template Name: Not found
- * Description: Page template 404 Not found.
+ * 404 page.
  *
+ * @package USCS
  */
 
-get_header();
+defined( 'ABSPATH' ) || exit;
 
-$search_enabled = get_theme_mod( 'search_enabled', '1' ); // Get custom meta-value.
+get_header();
 ?>
-<div id="post-0" class="content error404 not-found">
-	<h1 class="entry-title"><?php esc_html_e( 'Not found', 'uscs-site' ); ?></h1>
-	<div class="entry-content">
-		<p><?php esc_html_e( 'It looks like nothing was found at this location.', 'uscs-site' ); ?></p>
-		<div>
-			<?php
-				if ( '1' === $search_enabled ) :
-					get_search_form();
-				endif;
-			?>
-		</div>
-	</div><!-- /.entry-content -->
-</div><!-- /#post-0 -->
+<main id="main" class="site-main">
+	<div class="container page-shell">
+		<?php get_template_part( 'template-parts/brand-bar' ); ?>
+
+		<section class="content error404 not-found page-body">
+			<h1 class="entry-title"><?php esc_html_e( 'We couldn’t find that page', 'uscs-site' ); ?></h1>
+			<p class="larger-text"><?php esc_html_e( 'The page may have moved. These links will help you find what you need:', 'uscs-site' ); ?></p>
+			<div class="d-flex flex-wrap gap-2 my-4">
+				<a class="btn btn-primary btn-lift" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'uscs-site' ); ?></a>
+				<a class="btn btn-danger btn-lift" href="<?php echo esc_url( home_url( '/become-a-patient/' ) ); ?>"><?php esc_html_e( 'Become a Patient', 'uscs-site' ); ?></a>
+				<a class="btn btn-outline-primary btn-lift" href="<?php echo esc_url( home_url( '/forms-library/' ) ); ?>"><?php esc_html_e( 'Forms Library', 'uscs-site' ); ?></a>
+				<a class="btn btn-outline-primary btn-lift" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><?php esc_html_e( 'Contact Us', 'uscs-site' ); ?></a>
+			</div>
+			<?php if ( '1' === (string) get_theme_mod( 'search_enabled', '1' ) ) : ?>
+				<div style="max-width:32rem"><?php get_search_form(); ?></div>
+			<?php endif; ?>
+		</section>
+	</div>
+</main>
 <?php
 get_footer();

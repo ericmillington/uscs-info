@@ -3,7 +3,14 @@
  * The Template for displaying all single posts.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 get_header();
+?>
+<main id="main" class="site-main">
+	<div class="container page-shell">
+		<?php get_template_part( 'template-parts/brand-bar' ); ?>
+<?php
 
 if ( have_posts() ) :
 	while ( have_posts() ) :
@@ -56,4 +63,8 @@ if ( $count_posts->publish > '1' ) :
 <?php
 endif;
 
+?>
+	</div>
+</main>
+<?php
 get_footer();

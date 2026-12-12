@@ -3,12 +3,19 @@
  * The Template for displaying Search Results pages.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 get_header();
+?>
+<main id="main" class="site-main">
+	<div class="container page-shell">
+		<?php get_template_part( 'template-parts/brand-bar' ); ?>
+<?php
 
 if ( have_posts() ) :
 ?>	
 	<header class="page-header">
-		<h1 class="page-title"><?php printf( esc_html__( 'Search Results for: %s', 'uscs-site' ), get_search_query() ); ?></h1>
+		<h1 class="page-title"><?php printf( esc_html__( 'Search Results for: %s', 'uscs-site' ), '<span>' . esc_html( get_search_query( false ) ) . '</span>' ); ?></h1>
 	</header>
 <?php
 	get_template_part( 'archive', 'loop' );
@@ -27,4 +34,8 @@ else :
 endif;
 wp_reset_postdata();
 
+?>
+	</div>
+</main>
+<?php
 get_footer();

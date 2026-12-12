@@ -50,7 +50,7 @@
 				$utility_text = __( 'This entry was posted by <a href="%6$s">%5$s</a>. Bookmark the <a href="%3$s" title="Permalink to %4$s" rel="bookmark">permalink</a>.', 'uscs-site' );
 			endif;
 
-			printf(
+			echo wp_kses_post( sprintf(
 				$utility_text,
 				$category_list,
 				$tag_list,
@@ -58,7 +58,7 @@
 				the_title_attribute( array( 'echo' => false ) ),
 				get_the_author(),
 				esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) )
-			);
+			) );
 		?>
 		<hr>
 		<?php
