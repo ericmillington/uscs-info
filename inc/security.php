@@ -145,3 +145,64 @@ function uscs_site_noopener( $content ) {
 	);
 }
 add_filter( 'the_content', 'uscs_site_noopener', 99 );
+
+/**
+ * Turn off the built-in theme and plugin code editors (same effect as
+ * DISALLOW_FILE_EDIT). Admins can still install and update plugins.
+ *
+ * @param string[] $caps Primitive caps.
+ * @param string   $cap  Requested cap.
+ * @return string[]
+ */
+function uscs_site_no_file_editor( $caps, $cap ) {
+	if ( in_array( $cap, array( 'edit_themes', 'edit_plugins', 'edit_files' ), true ) ) {
+		$caps[] = 'do_not_allow';
+	}
+	return $caps;
+}
+add_filter( 'map_meta_cap', 'uscs_site_no_file_editor', 10, 2 );
+
+/**
+ * https check that also trusts the usual proxy/CDN header, so hosts that
+ * terminate SSL in front of WordPress don't get a redirect loop.
+ *
+ * @return bool
+ */
+function uscs_site_is_https() {
+	if ( is_ssl() ) {
+		return true;
+	}
+	$proto = isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) ) ) : '';
+	$cf    = isset( $_SERVER['HTTP_CF_VISITOR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_VISITOR'] ) ) : '';
+	return 'https' === $proto || false !== strpos( $cf, 'https' );
+}
+
+/**
+ * Send visitors who arrive over plain http to the https address,
+ * but only when the site itself is configured for https.
+ *
+ * @return void
+ */
+function uscs_site_force_https() {
+	if ( uscs_site_is_https() || 'https' !== wp_parse_url( home_url(), PHP_URL_SCHEME ) || wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	wp_safe_redirect( 'https://' . $host . '/' . ltrim( $uri, '/' ), 301 );
+	exit;
+}
+add_action( 'template_redirect', 'uscs_site_force_https', 0 );
+
+/**
+ * Tell browsers to always use https for this site (HSTS, one year).
+ * Sub-domains are deliberately not included.
+ *
+ * @return void
+ */
+function uscs_site_hsts() {
+	if ( uscs_site_is_https() && ! headers_sent() ) {
+		header( 'Strict-Transport-Security: max-age=31536000' );
+	}
+}
+add_action( 'send_headers', 'uscs_site_hsts' );

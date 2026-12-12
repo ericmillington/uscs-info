@@ -21,7 +21,7 @@ $uscs_img = static function ( $file ) {
 
 				<div class="col-md-6 center-for-phone">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand-logo reveal" rel="home">
-						<img src="<?php echo $uscs_img( 'logo/logo.png' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" width="300" height="95" alt="<?php esc_attr_e( 'USCS Behavioral Health – Union Counseling', 'uscs-site' ); ?>">
+						<img src="<?php echo $uscs_img( 'logo/logo.svg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" width="300" height="94" alt="<?php esc_attr_e( 'USCS Behavioral Health – Union Counseling', 'uscs-site' ); ?>">
 					</a>
 
 					<h1 class="visually-hidden"><?php bloginfo( 'name' ); ?></h1>

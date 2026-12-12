@@ -81,7 +81,7 @@ remove_action( 'enqueue_block_editor_assets', 'wp_enqueue_editor_block_directory
 function uscs_site_scripts_loader() {
 	$ver = USCS_SITE_VERSION;
 
-	wp_enqueue_style( 'uscs-fonts', 'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	wp_enqueue_style( 'uscs-fonts', get_theme_file_uri( 'css/fonts.css' ), array(), $ver );
 	wp_enqueue_style( 'uscs-main', get_theme_file_uri( 'assets/dist/main.css' ), array(), $ver );
 	wp_enqueue_style( 'uscs-site', get_theme_file_uri( 'css/site-styles.css' ), array( 'uscs-main' ), $ver );
 	wp_enqueue_style( 'uscs-enhancements', get_theme_file_uri( 'css/enhancements.css' ), array( 'uscs-site' ), $ver );
@@ -100,23 +100,14 @@ function uscs_site_scripts_loader() {
 add_action( 'wp_enqueue_scripts', 'uscs_site_scripts_loader' );
 
 /**
- * Preconnect to Google Fonts.
+ * Preload the body font so text renders in Roboto straight away.
  *
- * @param array  $urls          URLs to print for resource hints.
- * @param string $relation_type The relation type.
- * @return array
+ * @return void
  */
-function uscs_site_resource_hints( $urls, $relation_type ) {
-	if ( 'preconnect' === $relation_type ) {
-		$urls[] = 'https://fonts.googleapis.com';
-		$urls[] = array(
-			'href'        => 'https://fonts.gstatic.com',
-			'crossorigin' => 'anonymous',
-		);
-	}
-	return $urls;
+function uscs_site_preload_font() {
+	printf( '<link rel="preload" href="%s" as="font" type="font/woff" crossorigin>' . "\n", esc_url( get_theme_file_uri( 'fonts/roboto-400.woff' ) ) );
 }
-add_filter( 'wp_resource_hints', 'uscs_site_resource_hints', 10, 2 );
+add_action( 'wp_head', 'uscs_site_preload_font', 1 );
 
 /**
  * Mark the document as JS-capable before paint, so scroll animations

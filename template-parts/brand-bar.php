@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="row align-items-center brand-bar">
 	<div class="col-md-5 col-lg-4">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand-logo" rel="home">
-			<img src="<?php echo esc_url( get_theme_file_uri( 'img/logo/logo.png' ) ); ?>" width="300" height="95" alt="<?php esc_attr_e( 'USCS Behavioral Health – home', 'uscs-site' ); ?>">
+			<img src="<?php echo esc_url( get_theme_file_uri( 'img/logo/logo.svg' ) ); ?>" width="300" height="94" alt="<?php esc_attr_e( 'USCS Behavioral Health – home', 'uscs-site' ); ?>">
 		</a>
 	</div>
 	<div class="col-md-7 col-lg-8 text-md-end">

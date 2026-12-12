@@ -41,15 +41,15 @@ add_filter( 'uscs_site_disable_comments', '__return_false' );
 - Sends `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` headers
 - Blocks username discovery (`/?author=1`, REST `/wp/v2/users`, user sitemap) for logged-out visitors
 - Generic login error messages
+- Turns off the dashboard theme/plugin code editors
+- Redirects http to https and sends an HSTS header (only when the site URL is https)
 - Adds `rel="noopener"` to links in content that open a new tab
 - Escapes all theme output
+- Serves the Roboto font from the theme itself (`fonts/`), so visitor IP addresses aren't sent to Google Fonts
 
 ## Recommended outside the theme
 
 These belong in `wp-config.php`, the server or a plugin:
 
-- `define( 'DISALLOW_FILE_EDIT', true );` in `wp-config.php`, to remove the in-dashboard code editor
-- Force HTTPS and add an HSTS header at the server or host level
 - Login rate limiting / two-factor auth (e.g. Wordfence, Solid Security, or your host's tools)
 - Keep WordPress core and plugins on auto-update; delete unused themes (the default Twenty-* themes and Ipsum)
-- Self-host the Roboto font if you want to avoid sending visitor IPs to Google Fonts

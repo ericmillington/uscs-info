@@ -48,7 +48,7 @@ $uscs_quick_links = array(
 
 				<div class="col-lg-3 footer-about reveal">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="footer-logo" rel="home">
-						<img src="<?php echo esc_url( get_theme_file_uri( 'img/logo/logo.png' ) ); ?>" width="300" height="95" alt="<?php esc_attr_e( 'USCS Behavioral Health – home', 'uscs-site' ); ?>" loading="lazy">
+						<img src="<?php echo esc_url( get_theme_file_uri( 'img/logo/logo.svg' ) ); ?>" width="300" height="94" alt="<?php esc_attr_e( 'USCS Behavioral Health – home', 'uscs-site' ); ?>" loading="lazy">
 					</a>
 					<p class="mt-3">
 						<?php esc_html_e( 'A full spectrum of mental health services for children, adolescents, adults and families in Malta and Niskayuna, New York.', 'uscs-site' ); ?>
