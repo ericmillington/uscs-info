@@ -1,179 +1,104 @@
 <?php
-
 /**
  * Template Name: Homepage
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
  * @package USCS
  */
 
+defined( 'ABSPATH' ) || exit;
+
 get_header();
+
+$uscs_img = static function ( $file ) {
+	return esc_url( get_theme_file_uri( 'img/' . $file ) );
+};
 ?>
-<div id="content" class="site-content container">
-  <div id="primary" class="content-area">
-
-    <!-- Hook to add something nice -->
-
-    <main id="main" class="site-main">
-
-
-
-
-
-<div class="row header-spacing">
-
-  <div class="col-md-6 center-for-phone">
-
-<a href="<?php get_site_url() ?>">
-  <img class="center-for-phone" src="/wp-content/themes/uscs-site/img/logo/logo.png" alt="USCS Logo" />
-</a>
-
-
-  <p class="homepage-copy center-for-phone">
-
-Providers at <span class="home-highlight">Union Counseling</span> locations cover a full spectrum of mental health services to children, adolescents, adults and families. We have offices conveniently located in Malta and Schenectady.
-
-
-    </p>
-<!--
-	  <p style="font-weight: bold;">
-		  Union Street Counseling is excited to announce that <span style="color: #ed2047">beginning July 10th, 2023</span> our <span style="color: #ed2047">Schenectady offices</span> will be <span style="color: #ed2047">relocating to 2310 Nott Street East in Niskayuna</span>.</p>
- <p style="font-weight: bold;">
-2310 Nott Street East is conveniently located across from the Shop Rite Plaza on Balltown Road and on the Route 354 bus line that makes hourly at Shop Rite Plaza.
-	  </p> 
-
--->
-	  
-<p class="larger-text"><span class="home-highlight">Malta, NY</span> (518) 289-5072<br />
-<span class="home-highlight">Niskayuna, NY</span> (518) 374-6263</p>
-
-
-<div class="btn-group-lg button-padding" role="group" aria-label="Basic example">
-
-  <a href="become-a-patient/" class="btn btn-danger" role="button">Become a Patient</a>
-  <a href="refer-a-patient/" class="btn btn-primary" role="button">Refer a Patient</a>
-</div>
-
-
-  </div>
-
-
-<div class="col-md-6 center-for-phone">
-<img class="img-fluid puzzle-guy" src="/wp-content/themes/uscs-site/img/uscs-puzzle-man.jpg" alt="USCS Logo" />
-
-</div>
-
-
-
-</div>
-
-
-
-
-<!--
-<div class="row header-spacing">
-
-<div class="col-md-6 text-center div-link-become-a-patient">
-
-<a href="#" class="big-link">BECOME A PATIENT</a>
-
-</div>
-
-<div class="col-md-6 text-center div-link-refer-a-patient">
-
-<a href="#" class="big-link">REFER A PATIENT</a>
-
-</div>
--->
-
-<!--
-
-<div class="btn-group-lg" role="group" aria-label="Basic example">
-  <button type="button" class="btn btn-secondary red-button">Become a Patient</button>
-  <button type="button" class="btn btn-secondary">Refer a Patient</button>
-</div>
-
-
-
-
-</div>
--->
-    </main><!-- #main -->
-
-  </div><!-- #primary -->
-
-
-
-</div><!-- #content -->
-
-
-<div class="locations header-spacing">
-
-<div class="container">
-
-<div class="row">
-<div class="col-md-6">
-
-<div class="row">
-  <div class="col-md-4">
-
-<a class="map-link" href="https://maps.app.goo.gl/72ob7VfKzcYkaDYJ8" target="_blank">
-<img src="http://www.uscs.info/wp-content/uploads/2023/07/malta.png" alt="Schenectady Location" class="rounded-circle img-fluid" />
-</a>
-  </div>
-
-  <div class="col-md-8">
-
-    <p>​<span class="name-highlight">Niskayuna Location</span><br />
-    
-		2310 Nott Street East<br />
-		Niskayuna, NY 12309<br />
-		
-  <a class="map-link locations-link" href="https://maps.app.goo.gl/72ob7VfKzcYkaDYJ8" target="_blank">View Map</a> </p>
-
-    <p><strong>Phone:</strong> (518) 374-6263<br />
-    <strong>Fax</strong> (518) 374-1778</p>
-
-  </div>
-</div>
-</div>
-
-<div class="col-md-6">
-
-<div class="row">
-
-  <div class="col-md-4">
-
-<a class="map-link" href="https://goo.gl/maps/HT4nnVXzHWZmL3CP8" target="_blank">
-<img src="http://www.uscs.info/wp-content/uploads/2023/07/niskayuna.png" alt="Malta Location" class="rounded-circle img-fluid" />
-</a>
-
-  </div>
-
-  <div class="col-md-8">
-
-    <p>​<span class="name-highlight">Malta Location</span> <br />
-      5 Hemphill Place
-  <br />
-  Suite 121<br />
-    Malta NY, 12020<br />
-<a class="map-link locations-link" href="https://goo.gl/maps/HT4nnVXzHWZmL3CP8" target="_blank">View Map</a>
-  </p>
-
-    <p><strong>Phone:</strong> (518) 289-5072<br />
-
-    <strong>Fax</strong> (518) 289-5225</p>
-
-  </div>
-
-</div>
-</div>
-
-</div>
-
-</div>
-</div>
-
+<main id="main" class="site-main">
+
+	<section class="home-hero">
+		<div class="container">
+			<div class="row align-items-center header-spacing">
+
+				<div class="col-md-6 center-for-phone">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand-logo reveal" rel="home">
+						<img src="<?php echo $uscs_img( 'logo/logo.png' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" width="300" height="95" alt="<?php esc_attr_e( 'USCS Behavioral Health – Union Counseling', 'uscs-site' ); ?>">
+					</a>
+
+					<h1 class="visually-hidden"><?php bloginfo( 'name' ); ?></h1>
+
+					<p class="homepage-copy reveal" style="--reveal-delay:.1s">
+						<?php
+						printf(
+							/* translators: %s: practice name */
+							esc_html__( 'Providers at %s locations cover a full spectrum of mental health services to children, adolescents, adults and families. We have offices conveniently located in Malta and Niskayuna.', 'uscs-site' ),
+							'<span class="home-highlight">Union Counseling</span>' // phpcs:ignore WordPress.Security.EscapeOutput
+						);
+						?>
+					</p>
+
+					<p class="larger-text home-phones reveal" style="--reveal-delay:.2s">
+						<?php foreach ( uscs_site_phone_order() as $uscs_loc ) : ?>
+							<span class="d-block">
+								<span class="home-highlight"><?php echo esc_html( $uscs_loc['name'] ); ?>, NY</span>
+								<a href="<?php echo esc_url( uscs_site_tel( $uscs_loc['phone'] ) ); ?>" class="phone-link"><?php echo esc_html( $uscs_loc['phone'] ); ?></a>
+							</span>
+						<?php endforeach; ?>
+					</p>
+
+					<div class="btn-group-lg button-padding hero-actions reveal" style="--reveal-delay:.3s">
+						<a href="<?php echo esc_url( home_url( '/become-a-patient/' ) ); ?>" class="btn btn-danger btn-lift"><?php esc_html_e( 'Become a Patient', 'uscs-site' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/refer-a-patient/' ) ); ?>" class="btn btn-primary btn-lift"><?php esc_html_e( 'Refer a Patient', 'uscs-site' ); ?></a>
+					</div>
+				</div>
+
+				<div class="col-md-6 center-for-phone hero-art">
+					<picture class="reveal reveal-zoom" style="--reveal-delay:.15s">
+						<source type="image/webp" srcset="<?php echo $uscs_img( 'uscs-puzzle-man-600.webp' ); // phpcs:ignore ?> 600w, <?php echo $uscs_img( 'uscs-puzzle-man-900.webp' ); // phpcs:ignore ?> 900w" sizes="(min-width: 768px) 450px, 75vw">
+						<img class="img-fluid puzzle-guy" src="<?php echo $uscs_img( 'uscs-puzzle-man-900.jpg' ); // phpcs:ignore ?>" srcset="<?php echo $uscs_img( 'uscs-puzzle-man-600.jpg' ); // phpcs:ignore ?> 600w, <?php echo $uscs_img( 'uscs-puzzle-man-900.jpg' ); // phpcs:ignore ?> 900w" sizes="(min-width: 768px) 450px, 75vw" width="900" height="879" alt="" fetchpriority="high">
+					</picture>
+				</div>
+
+			</div>
+		</div>
+	</section>
+
+	<section class="locations header-spacing" aria-labelledby="locations-heading">
+		<div class="container">
+			<h2 id="locations-heading" class="visually-hidden"><?php esc_html_e( 'Our offices', 'uscs-site' ); ?></h2>
+			<div class="row gy-4">
+				<?php
+				$uscs_i = 0;
+				foreach ( uscs_site_locations() as $uscs_loc ) :
+					?>
+					<div class="col-md-6 reveal" style="--reveal-delay:<?php echo esc_attr( ( $uscs_i++ ) * 0.12 ); ?>s">
+						<div class="row align-items-center location-card">
+							<div class="col-4">
+								<a class="map-link map-thumb" href="<?php echo esc_url( $uscs_loc['map_url'] ); ?>" target="_blank" rel="noopener">
+									<img src="<?php echo esc_url( home_url( $uscs_loc['image'] ) ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: office name */ __( 'Map of the %s office (opens Google Maps)', 'uscs-site' ), $uscs_loc['name'] ) ); ?>" class="rounded-circle img-fluid" width="215" height="215" loading="lazy">
+								</a>
+							</div>
+							<div class="col-8">
+								<p>
+									<span class="name-highlight"><?php echo esc_html( $uscs_loc['name'] ); ?> <?php esc_html_e( 'Location', 'uscs-site' ); ?></span><br>
+									<?php echo esc_html( $uscs_loc['street'] ); ?><br>
+									<?php if ( $uscs_loc['suite'] ) : ?>
+										<?php echo esc_html( $uscs_loc['suite'] ); ?><br>
+									<?php endif; ?>
+									<?php echo esc_html( $uscs_loc['city'] ); ?><br>
+									<a class="map-link locations-link" href="<?php echo esc_url( $uscs_loc['map_url'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View Map', 'uscs-site' ); ?></a>
+								</p>
+								<p class="mb-0">
+									<strong><?php esc_html_e( 'Phone:', 'uscs-site' ); ?></strong> <a class="locations-link" href="<?php echo esc_url( uscs_site_tel( $uscs_loc['phone'] ) ); ?>"><?php echo esc_html( $uscs_loc['phone'] ); ?></a><br>
+									<strong><?php esc_html_e( 'Fax:', 'uscs-site' ); ?></strong> <?php echo esc_html( $uscs_loc['fax'] ); ?>
+								</p>
+							</div>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+
+</main>
 <?php
 get_footer();

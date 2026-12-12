@@ -8,7 +8,7 @@
  * the visitor has not yet entered the password we will
  * return early without loading the comments.
  */
-if ( post_password_required() ) {
+if ( post_password_required() || apply_filters( 'uscs_site_disable_comments', true ) ) {
 	return;
 }
 ?>
@@ -30,9 +30,9 @@ if ( post_password_required() ) {
 			<?php
 				$comments_number = get_comments_number();
 				if ( '1' === $comments_number ) {
-					printf( _x( 'One Reply to &ldquo;%s&rdquo;', 'comments title', 'uscs-site' ), get_the_title() );
+					echo wp_kses_post( sprintf( _x( 'One Reply to &ldquo;%s&rdquo;', 'comments title', 'uscs-site' ), get_the_title() ) );
 				} else {
-					printf(
+					echo wp_kses_post( sprintf(
 						/* translators: 1: number of comments, 2: post title */
 						_nx(
 							'%1$s Reply to &ldquo;%2$s&rdquo;',
@@ -43,7 +43,7 @@ if ( post_password_required() ) {
 						),
 						number_format_i18n( $comments_number ),
 						get_the_title()
-					);
+					) );
 				}
 			?>
 		</h2>
@@ -51,7 +51,7 @@ if ( post_password_required() ) {
 			if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) :
 		?>
 		<nav id="comment-nav-above">
-			<h1 class="assistive-text"><?php esc_html_e( 'Comment navigation', 'uscs-site' ); ?></h1>
+			<h2 class="visually-hidden"><?php esc_html_e( 'Comment navigation', 'uscs-site' ); ?></h2>
 			<div class="nav-previous"><?php previous_comments_link( __( '&larr; Older Comments', 'uscs-site' ) ); ?></div>
 			<div class="nav-next"><?php next_comments_link( __( 'Newer Comments &rarr;', 'uscs-site' ) ); ?></div>
 		</nav>
@@ -67,14 +67,14 @@ if ( post_password_required() ) {
 				 * define theme_comment() and that will be used instead.
 				 * See theme_comment() in my-theme/functions.php for more.
 				 */
-				wp_list_comments( array( 'callback' => 'uscs_site_comment' ) );
+				wp_list_comments( array( 'style' => 'ol', 'avatar_size' => 64 ) );
 			?>
 		</ol>
 		<?php
 			if ( get_comment_pages_count() > 1 && get_option( 'page_comments' ) ) :
 		?>
 		<nav id="comment-nav-below">
-			<h1 class="assistive-text"><?php esc_html_e( 'Comment navigation', 'uscs-site' ); ?></h1>
+			<h2 class="visually-hidden"><?php esc_html_e( 'Comment navigation', 'uscs-site' ); ?></h2>
 			<div class="nav-previous"><?php previous_comments_link( __( '&larr; Older Comments', 'uscs-site' ) ); ?></div>
 			<div class="nav-next"><?php next_comments_link( __( 'Newer Comments &rarr;', 'uscs-site' ) ); ?></div>
 		</nav>

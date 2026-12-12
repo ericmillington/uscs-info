@@ -50,7 +50,7 @@ if ( is_active_sidebar( 'primary_widget_area' ) || is_archive() || is_single() )
 						wp_reset_postdata();
 					$output .= '</ul>';
 
-					echo $output;
+					echo $output; // phpcs:ignore WordPress.Security.EscapeOutput -- every part escaped above.
 				?>
 				<br />
 				<ul class="categories">
@@ -61,7 +61,7 @@ if ( is_active_sidebar( 'primary_widget_area' ) || is_archive() || is_single() )
 						if ( ! is_author() ) :
 					?>
 							<li>&nbsp;</li>
-							<li><a href="<?php the_permalink( get_option( 'page_for_posts' ) ); ?>" class="btn btn-outline-secondary"><?php esc_html_e( 'more', 'uscs-site' ); ?></a></li>
+							<li><a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ); ?>" class="btn btn-outline-secondary"><?php esc_html_e( 'more', 'uscs-site' ); ?></a></li>
 					<?php
 						endif;
 					?>

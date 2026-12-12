@@ -11,11 +11,11 @@ if ( get_the_author_meta( 'description' ) ) :
 			<h2>
 				<?php
 					echo get_avatar( get_the_author_meta( 'user_email' ), apply_filters( 'uscs_site_author_bio_avatar_size', 48 ) ) . '&nbsp;';
-					printf( esc_html__( 'About %s', 'uscs-site' ), get_the_author() );
+					printf( esc_html__( 'About %s', 'uscs-site' ), esc_html( get_the_author() ) );
 				?>
 			</h2>
 			<div class="author-description">
-				<?php the_author_meta( 'description' ); ?>
+				<?php echo wp_kses_post( get_the_author_meta( 'description' ) ); ?>
 			</div>
 			<div class="author-links">
 				<?php

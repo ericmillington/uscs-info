@@ -1,565 +1,191 @@
 @charset "UTF-8";
+/*
+ * USCS site styles: the original look, de-duplicated.
+ * The old file declared most rules twice and had a few invalid properties;
+ * the values below are the ones that were actually winning in the browser.
+ * New header/footer/motion styles live in enhancements.css.
+ */
 
-
-* {
-
-font-family: 'Roboto', sans-serif;
-
+:root {
+	--uscs-green: #189146;
+	--uscs-green-nav: #008000;
+	--uscs-green-menu: #009c48;
+	--uscs-green-dark: #00622d;
+	--uscs-green-deep: #00401e;
+	--uscs-green-soft: #91ce96;
+	--uscs-blue: #265aff;
+	--uscs-cream: #f3e9ce;
+	--uscs-red: #cb2f40;
+	--uscs-red-dark: #b82939;
 }
 
-
-
-
-
-
-
-
-.fab-bars { color: white; }
-
-.center-for-phone {
-
-text-align: center;
-
+body,
+button,
+input,
+select,
+textarea {
+	font-family: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
-.top-padding-photo {
-
-padding-top: 30px;
-
-}
-
-.offcanvas-sm, .offcanvas-md, .offcanvas-lg, .offcanvas-xl, .offcanvas-xxl, .offcanvas {
-
-
-	background-color: #6c757d;
-
-
-}
-
-
-
-.btn-outline-secondary {
---bs-btn-color: white;
---bs-btn-border-color: white;
---bs-btn-hover-color: #189146;
---bs-btn-hover-bg: white;
---bs-btn-hover-border-color: white;
---bs-btn-focus-shadow-rgb: 108, 117, 125;
---bs-btn-active-color: #189146;
---bs-btn-active-bg: #6c757d;
---bs-btn-active-border-color: #6c757d;
---bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
---bs-btn-disabled-color: #6c757d;
---bs-btn-disabled-bg: transparent;
---bs-btn-disabled-border-color: #6c757d;
---bs-gradient: none;
-}
-
-
+/* Headings */
 
 h1 {
-
 	font-size: 150%;
 	font-weight: 700;
-	color: #189146;
+	color: var(--uscs-green);
 	padding-bottom: 30px;
-
 }
 
 h2 {
-
-font-size: 125%;
+	font-size: 125%;
 	padding-bottom: 10px;
-
 }
 
 h4 {
-
 	font-size: 115%;
 	padding-bottom: 5px;
-	color: #265aff;
+	color: var(--uscs-blue);
 }
 
- .top-padding-photo {
+/* Utilities */
 
- padding-top: 0px;
-
- }
-
-
-.blue-button {
-	
-color: blue;	
-	
+.center-for-phone { text-align: center; }
+@media (min-width: 768px) {
+	.center-for-phone { text-align: left; }
 }
 
-
-
-
-.header-spacing {
-
-padding-top: 4%;
-padding-bottom: 4%;
-
-}
-
+.top-padding-photo { padding-top: 0; }
+.header-spacing { padding-top: 4%; padding-bottom: 4%; }
+.widthchange { max-width: 70%; }
+.larger-text { font-size: 120%; }
+.button-padding { padding-top: 30px; }
+.small-marker { max-height: 20px; }
 .red { color: red; }
+.blue-button { color: blue; }
+.fab-bars { color: #fff; }
 
-
-.center-for-phone {
-
-text-align: left;
-
-}
-
-.widthchange {
-
-max-width: 70%;
-
-}
-
-
-.locations {
-
-background-color: #189146;
-color: white;
-
-border-top: 12px #265aff solid;
-
-}
-
-.name-highlight {
-
-font-weight: 700;
-font-size: 120%;
-color: #f3e9ce;
-
-}
-
-.map-link:hover {
-
-opacity: .75;
-
-}
-
-.bootscore-footer {
-
-background-color: #00622d;
-color: white;
-padding-top: 0;
-margin-top: 0;
-
-}
-
-.bootscore-footer a {
-
-color: #f3e9ce;
-font-weight: 700;
-font-size: 110%;
-
-}
-
-
-a.nav-link {
-	color: #f3e9ce;
-font-size: 110%;
-
-}
-
-.dropdown-item {
-
-	color: white;
-	background-color: #00622d;
-
-}
-
-
-
-.depth_0 {
-
-	background-color: #00622d;
-}
-
-.dropdown-item a:active {
-
-	background-color: #00622d;
-
-}
-
-.bootscore-footer a:hover {
-
-color: white;
-text-decoration: underline;
-
-}
-
-.small-marker {
-
-max-height: 20px;
-
-}
-
-
-.nav-link > a {
-
-  color: red;
-
-}
-
-.locations-link {
-
-color: white;
-
-}
-
-.green-menu {
-
-background-color: #009c48;
-
-}
-
-
-
-.green-menu a {
-
-color: #f3e9ce;
-font-weight: 700;
-font-size: 110%;
-
-}
-
-.green-menu a:hover {
-
-
-color: white;
-
-}
-
-.locations-link:hover {
-
-color: #00401e;
-
-}
-
-#masthead {
-
-// border-bottom: 12px #265aff solid;
-
-}
-
-.bootscore-info {
-
-border-bottom: 12px #265aff solid;
-
-}
-
-.puzzle-guy {
-
-
-width: 75%;
-
-}
+/* Homepage */
 
 .homepage-copy {
-
-font-size: 120%;
-padding-top: 70px;
-
+	font-size: 120%;
+	padding-top: 70px;
 }
 
 .home-highlight {
-
-color: #265aff;
-font-weight: 700;
-
-
+	color: var(--uscs-blue);
+	font-weight: 700;
 }
 
-.button-padding {
-
-padding-top: 30px;
-
+.puzzle-guy {
+	width: 75%;
+	max-width: 450px;
 }
 
-.interior-bar {
+/* Locations band */
 
-
-
-
+.locations {
+	background-color: var(--uscs-green);
+	color: #fff;
+	border-top: 12px solid var(--uscs-blue);
 }
 
-.larger-text {
-
-font-size: 120%;
-
+.name-highlight {
+	font-weight: 700;
+	font-size: 120%;
+	color: var(--uscs-cream);
 }
 
-.div-link-become-a-patient {
+.map-link:hover { opacity: .75; }
 
-width: 100%;
-  cursor: pointer;
-  position: relative;
-height: 100%;
-  background-color: #cb2f40;
-  padding-top: 5%;
-  padding-bottom: 5%;
-  margin: 0 auto;
+.locations-link { color: #fff; }
+.locations-link:hover { color: var(--uscs-green-deep); }
+
+.locations-interior { text-align: right; }
+
+/* Navigation */
+
+a.nav-link {
+	color: var(--uscs-cream);
+	font-size: 110%;
 }
 
-.div-link-refer-a-patient {
-
-width: 100%;
-  cursor: pointer;
-  position: relative;
-height: 100%;
-  background-color: #919191;
-  padding-top: 5%;
-  padding-bottom: 5%;
+.dropdown-item {
+	color: #fff;
+	background-color: var(--uscs-green-dark);
 }
 
-.div-link-refer-a-patient:hover {
+.depth_0 { background-color: var(--uscs-green-dark); }
 
-  background-color: #848484;
-
+.offcanvas,
+.offcanvas-sm,
+.offcanvas-md,
+.offcanvas-lg,
+.offcanvas-xl,
+.offcanvas-xxl {
+	background-color: var(--uscs-green-dark);
+	color: #fff;
 }
-
-.div-link-become-a-patient:hover {
-
-  background-color: #b82939;
-
-}
-
-.div-link-become-a-patient a {
-
-color: #f3e9ce;
-
-}
-
-.div-link-refer-a-patient a {
-
-color: white;
-
-}
-
-.big-link {
-
-  position: absolute;
-  text-align: center;
-  top: 0;
-  left: 0;
-  z-index: 1;
-
-}
-
-.red-button {
-
-  background-color: #b82939;
-
-}
-
-
-.locations-interior {
-
-text-align: right;
-
-}
-
-.interior-bar-footer {
-
-border-top: 25px #e6e6e6 solid;
-
-}
-
-
-.interior-bar {
-
-border-top: 12px #91ce96 solid;
-
-}
-
-
-
-  .header-spacing {
-
-  padding-top: 4%;
-  padding-bottom: 4%;
-
-  }
-
-  .red { color: red; }
-
-
-
-
-  .widthchange {
-
-  max-width: 70%;
-
-  }
-
-
-  .locations {
-
-  background-color: #189146;
-  color: white;
-
-  border-top: 12px #265aff solid;
-
-  }
-
-  .name-highlight {
-
-  font-weight: 700;
-  font-size: 120%;
-  color: #f3e9ce;
-
-  }
-
-  .map-link:hover {
-
-  opacity: .75;
-
-  }
-
-  .bootscore-footer {
-
-  background-color: #00622d;
-  color: white;
-  padding-top: 0;
-  margin-top: 0;
-
-  }
-
-  .bootscore-footer a {
-
-  color: #f3e9ce;
-  font-weight: 700;
-  font-size: 110%;
-
-  }
-
-  .bootscore-footer a:hover {
-
-  color: white;
-  text-decoration: underline;
-
-  }
-
-  .small-marker {
-
-  max-height: 20px;
-
-  }
-
-  .locations-link {
-
-  color: white;
-
-  }
-
-  .green-menu {
-
-  background-color: #009c48;
-	  border-bottom: 12px #91ce96 solid;
-
-  }
-
-
-  .green-menu a {
-
-  color: #f3e9ce;
-  font-weight: 700;
-  font-size: 110%;
-
-  }
-
-  .green-menu a:hover {
-
-
-  color: white;
-
-  }
-
-  .locations-link:hover {
-
-  color: #00401e;
-
-  }
-
-  #masthead {
-
-  // border-bottom: 12px #265aff solid;
-
-  }
-
-  .bootscore-info {
-
-  border-bottom: 12px #265aff solid;
-
-  }
-
-  .puzzle-guy {
-
-
-  max-width: 450px;
-
-  }
-
-  .homepage-copy {
-
-  font-size: 120%;
-  padding-top: 70px;
-
-  }
-
-  .home-highlight {
-
-  color: #265aff;
-  font-weight: 700;
-
-
-  }
-
-  .button-padding {
-
-  padding-top: 30px;
-
-  }
-
-  .interior-bar {
-
-
-
-
-  }
-
-  .larger-text {
-
-  font-size: 120%;
-
-  }
 
 .btn-outline-secondary {
+	--bs-btn-color: #fff;
+	--bs-btn-border-color: #fff;
+	--bs-btn-hover-color: var(--uscs-green);
+	--bs-btn-hover-bg: #fff;
+	--bs-btn-hover-border-color: #fff;
+	--bs-btn-focus-shadow-rgb: 108, 117, 125;
+	--bs-btn-active-color: var(--uscs-green);
+	--bs-btn-active-bg: #6c757d;
+	--bs-btn-active-border-color: #6c757d;
+	--bs-btn-disabled-color: #6c757d;
+	--bs-btn-disabled-bg: transparent;
+	--bs-btn-disabled-border-color: #6c757d;
+}
 
-bs-btn-color: #6c757d;
-bs-btn-border-color: #6c757d;
-bs-btn-hover-color: #fff;
-bs-btn-hover-bg: #6c757d;
-bs-btn-hover-border-color: #6c757d;
-bs-btn-focus-shadow-rgb: 108,117,125;
-bs-btn-active-color: #fff;
-bs-btn-active-bg: #6c757d;
-bs-btn-active-border-color: #6c757d;
-bs-btn-active-shadow: inset 0 3px 5px rgba(0,0,0,.125);
-bs-btn-disabled-color: #6c757d;
-bs-btn-disabled-bg: transparent;
-bs-btn-disabled-border-color: #6c757d;
-bs-gradient: none;
+/* Bars and bands that page content may use */
 
-	}
+.green-menu {
+	background-color: var(--uscs-green-menu);
+	border-bottom: 12px solid var(--uscs-green-soft);
+}
+.green-menu a { color: var(--uscs-cream); font-weight: 700; font-size: 110%; }
+.green-menu a:hover { color: #fff; }
 
-.fa-bars {
+.interior-bar { border-top: 12px solid var(--uscs-green-soft); }
+.interior-bar-footer { border-top: 25px solid #e6e6e6; }
 
-background-color: white;
+.bootscore-footer {
+	background-color: var(--uscs-green-dark);
+	color: #fff;
+}
+.bootscore-footer a { color: var(--uscs-cream); font-weight: 700; font-size: 110%; }
+.bootscore-footer a:hover { color: #fff; text-decoration: underline; }
 
-	}
+.bootscore-info { border-bottom: 12px solid var(--uscs-blue); }
+
+/* Legacy big link tiles (kept in case page content uses them) */
+
+.div-link-become-a-patient,
+.div-link-refer-a-patient {
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+	position: relative;
+	padding-top: 5%;
+	padding-bottom: 5%;
+}
+.div-link-become-a-patient { background-color: var(--uscs-red); margin: 0 auto; }
+.div-link-become-a-patient:hover { background-color: var(--uscs-red-dark); }
+.div-link-become-a-patient a { color: var(--uscs-cream); }
+.div-link-refer-a-patient { background-color: #919191; }
+.div-link-refer-a-patient:hover { background-color: #848484; }
+.div-link-refer-a-patient a { color: #fff; }
+
+.big-link {
+	position: absolute;
+	text-align: center;
+	top: 0;
+	left: 0;
+	z-index: 1;
+}
+
+.red-button { background-color: var(--uscs-red-dark); }

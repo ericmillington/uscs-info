@@ -4,10 +4,16 @@
  *
  */
 
+defined( 'ABSPATH' ) || exit;
+
 get_header();
 ?>
-<div class="container">
-	<div class="row">
+<main id="main" class="site-main">
+	<div class="container page-shell">
+		<?php get_template_part( 'template-parts/brand-bar' ); ?>
+<?php
+?>
+<div class="row">
 		<div class="col-md-12">
 			<?php
 				if ( have_posts() ) :
@@ -78,7 +84,10 @@ get_header();
 				wp_reset_postdata(); // End of the loop.
 			?>
 		</div><!-- /.col -->
-	</div><!-- /.row -->
-</div><!-- /.container -->
+</div><!-- /.row -->
+<?php
+?>
+	</div>
+</main>
 <?php
 get_footer();
